@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史探究 小テスト：資本主義の成立</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 48%, #0284c7 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col justify-between min-h-screen p-3 md:p-6">
+
+    <!-- Header -->
+    <header class="max-w-3xl mx-auto w-full text-center my-3">
+        <div class="inline-flex items-center gap-1.5 bg-amber-300 text-indigo-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2 shadow">
+            <i class="fa-solid fa-industry"></i> 高校日本史探究 プリントNo.57 完全網羅
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-wide flex items-center justify-center gap-2">
+            <span>資本主義の成立マスタークイズ</span>
+        </h1>
+        <p class="text-sky-100 text-xs md:text-sm mt-1">企業勃興・紡績業と製糸業・八幡製鉄所と金本位制・重工業の発展と四大財閥（コンツェルン）・寄生地主制まで完全攻略！</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto w-full flex-grow flex items-center justify-center">
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center transition-all duration-300">
+            <div class="text-5xl text-indigo-800 mb-3 flex justify-center gap-3">
+                <i class="fa-solid fa-industry"></i><i class="fa-solid fa-coins"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-2">資本主義の成立 全22問マスタークイズ</h2>
+            <p class="text-gray-600 text-xs md:text-sm mb-5 leading-relaxed">
+                プリントNo.57の全範囲（企業勃興と1890年恐慌・大阪紡績会社と綿糸輸出入の逆転・器械製糸と座繰製糸・日本鉄道会社・鉱山・海運・造船・官営八幡製鉄所・金本位制と日清戦争賠償金の使途・特殊銀行・日露戦争後の重工業と豊田佐吉・四大財閥とコンツェルン・寄生地主制と植民地の役割）を徹底網羅した4択小テストです！
+            </p>
+
+            <div class="bg-indigo-50/90 rounded-2xl p-4 mb-6 text-left border border-indigo-200">
+                <h3 class="font-bold text-indigo-900 text-xs md:text-sm mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-amber-500"></i> このクイズの特徴
+                </h3>
+                <ul class="text-xs text-indigo-950 space-y-1.5">
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> Web Audio APIによる正解・不正解のBGM効果音付き（消音切替可）</li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> <b>出題順・正解の選択肢番号（1〜4番）は毎回完全ランダムシャッフル！</b></li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> 試験後に復習できる「プリント57要点まとめ」カード付き</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="pulse-animation w-full bg-gradient-to-r from-indigo-800 to-sky-600 hover:from-indigo-700 hover:to-sky-500 text-white font-black text-lg py-3.5 px-8 rounded-2xl shadow-lg hover:shadow-sky-500/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> テストを開始する！
+            </button>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="glass-card rounded-3xl p-5 md:p-7 shadow-2xl w-full hidden transition-all duration-300">
+            <!-- Progress & Stats -->
+            <div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-200">
+                <div class="flex items-center gap-2">
+                    <span id="question-number" class="bg-indigo-800 text-white text-xs font-bold px-3 py-1 rounded-full">Q.1 / 22</span>
+                    <span id="combo-badge" class="hidden bg-rose-600 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-bounce">
+                        <i class="fa-solid fa-fire"></i> <span id="combo-count">0</span> コンボ!
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="効果音オン/オフ" class="text-gray-500 hover:text-indigo-800 text-sm px-2 py-1 rounded-lg bg-gray-100">
+                        <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <div class="text-sm font-bold text-gray-600">
+                        スコア: <span id="current-score" class="text-indigo-800 font-black text-lg">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-5 overflow-hidden">
+                <div id="progress-bar" class="bg-indigo-700 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="mb-5">
+                <span id="question-category" class="text-xs font-bold text-indigo-800 tracking-wider uppercase">資本主義の成立 (No.57)</span>
+                <h3 id="question-text" class="text-base md:text-lg font-bold text-gray-800 mt-1 leading-snug whitespace-pre-line">
+                    問題文がここに入ります。
+                </h3>
+            </div>
+
+            <!-- Options -->
+            <div id="options-container" class="space-y-2.5 mb-5">
+                <!-- Option buttons generated by JS -->
+            </div>
+
+            <!-- Feedback Area (Explanation) -->
+            <div id="explanation-card" class="hidden bg-slate-800 text-white rounded-2xl p-4 mb-4 border border-slate-700">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="result-icon" class="text-xl"></span>
+                    <h4 id="result-text" class="font-extrabold text-sm md:text-base">正解！</h4>
+                </div>
+                <p id="explanation-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    解説文がここに入ります。
+                </p>
+            </div>
+
+            <!-- Next Button -->
+            <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                次へ進む <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center hidden transition-all duration-300">
+            <div id="result-badge" class="inline-block p-4 rounded-full bg-indigo-100 text-indigo-700 text-4xl mb-3 shadow-inner">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-1">テスト結果</h2>
+            <p id="result-rank" class="text-xs md:text-sm font-bold text-indigo-800 mb-4">ランク判定中...</p>
+
+            <div class="bg-indigo-50/90 rounded-2xl p-5 mb-5 border border-indigo-200">
+                <div class="text-xs text-indigo-900 font-bold uppercase tracking-wider mb-1">最終スコア</div>
+                <div class="text-4xl md:text-5xl font-black text-indigo-950 mb-1">
+                    <span id="final-score">0</span> <span class="text-base font-normal text-indigo-900">/ 100 点</span>
+                </div>
+                <p id="correct-count-text" class="text-xs text-indigo-950">22問中 0問 正解</p>
+            </div>
+
+            <div id="result-comment" class="bg-white p-4 rounded-xl border border-gray-200 text-xs md:text-sm text-gray-700 mb-5 text-left leading-relaxed">
+                コメント
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="startQuiz()" class="flex-1 bg-indigo-800 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-rotate-right"></i> もう一度挑戦
+                </button>
+                <button onclick="toggleMnemonicsModal()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-lightbulb"></i> プリント57要点まとめ
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-3xl mx-auto w-full text-center mt-4 text-sky-100/80 text-xs">
+        高校日本史探究 授業プリントNo.57「資本主義の成立」対応クイズアプリ
+    </footer>
+
+    <!-- Mnemonics Modal (暗記ポイント) -->
+    <div id="mnemonics-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="toggleMnemonicsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-black text-gray-800 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-key text-indigo-800"></i> 資本主義の成立（プリントNo.57）要点まとめ
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">軽工業・重工業の逆転年号と、財閥の独占形態・寄生地主制の構造を整理しよう！</p>
+
+            <div class="space-y-2.5 text-xs text-gray-700">
+                <div class="p-3 bg-indigo-50 rounded-xl border border-indigo-200">
+                    <span class="font-bold text-indigo-900 block mb-1">🧵 1. 産業革命の進展（軽工業の逆転年号をマスター！）</span>
+                    <ul class="list-disc list-inside space-y-1 text-indigo-950">
+                        <li><b>企業勃興（1886〜1889）</b>：鉄道・紡績の株式会社設立ブーム → <b>1890年恐慌</b>（日本初の資本主義恐慌）。</li>
+                        <li><b>紡績業</b>：<b>渋沢栄一</b>らが<b>大阪紡績会社（1883開業）</b>を設立（1万錘規模・イギリス製リング紡績機・蒸気機関・昼夜2交代制・インド綿花輸入）。<b>1890年：綿糸生産量＞輸入量</b>、<b>1897年：綿糸輸出量＞輸入量</b>。</li>
+                        <li><b>製糸業・鉄道・海運・造船・製鉄</b>：<b>1894年：器械製糸生産量＞座繰製糸</b>。<b>1889年：民営鉄道の営業キロ数＞官営鉄道</b>（同年、官営東海道線全通）。<b>1896年：航海奨励法・造船奨励法</b>。<b>1897年：官営八幡製鉄所設立</b>（1901操業開始・清国大冶鉄山＋筑豊炭田＋ドイツ技術）。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-sky-50 rounded-xl border border-sky-200">
+                    <span class="font-bold text-sky-900 block mb-1">🏦 2. 貨幣・金融制度と日露戦争後の重工業・四大財閥</span>
+                    <ul class="list-disc list-inside space-y-1 text-sky-950">
+                        <li><b>金本位制の確立（1897）</b>：日清戦争の賠償金（約3億6450万円：うち軍備拡張費62.0%・臨時軍事費21.7%）を基礎に<b>貨幣法（1897）</b>制定。特殊銀行（<b>横浜正金銀行〔1887特殊銀行化〕・日本勧業銀行〔1897〕・台湾銀行〔1899〕・日本興業銀行〔1902〕</b>）。</li>
+                        <li><b>重工業・繊維産業の発展</b>：民営の<b>日本製鋼所（1907）</b>、<b>池貝鉄工所</b>がアメリカ式旋盤完成（1905）、<b>鉄道国有法（1906）</b>。<b>1909年：綿布輸出量＞輸入量</b>（<b>豊田佐吉</b>らの小型力織機普及）、<b>1909年：生糸輸出量世界第1位</b>（中国を突破）。</li>
+                        <li><b>四大財閥と独占形態</b>：三井（三井合名1909）・安田（安田保善社1912）・三菱（三菱合資1918）・住友（住友合資1921）は持株会社が傘下企業を支配する<b>コンツェルン</b>形態をとった（<b>カルテル</b>＝企業連合、<b>トラスト</b>＝企業合同）。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+                    <span class="font-bold text-amber-900 block mb-1">🌾 3. 農業の停滞・寄生地主制の確立と植民地の役割</span>
+                    <ul class="list-disc list-inside space-y-1 text-amber-950">
+                        <li><b>「米と繭」の単純構造</b>：外国産綿花・輸入品に押され国内の<b>綿花・菜種・麻などの栽培が後退</b>し、米作と副業の養蚕（桑作）に偏る零細経営となった。</li>
+                        <li><b>寄生地主制の確立</b>：小作地率が拡大し、地主は高率の<b>現物小作料</b>を徴収して公債・株式に投資。零細農家の子女は繊維産業の女工として出稼ぎに出た。</li>
+                        <li><b>植民地・勢力圏の役割</b>：<b>朝鮮</b>（綿布移出・米移入）、<b>台湾</b>（米・砂糖移入）、<b>満洲</b>（綿布輸出・大豆粕〔肥料〕輸入）。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="toggleMnemonicsModal()" class="w-full mt-5 bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Sound & Quiz Logic -->
+    <script>
+        // ==========================================
+        // Web Audio API Sound Effects & BGM Engine
+        // ==========================================
+        const sound = {
+            ctx: null,
+            enabled: true,
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) {
+                        this.ctx = new AudioCtx();
+                    }
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            },
+            playTone(freq, type, duration, startTime = 0, gainVal = 0.15) {
+                if (!this.enabled || !this.ctx) return;
+                const now = this.ctx.currentTime + startTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(gainVal, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + duration);
+            },
+            playCorrect() {
+                this.init();
+                // 軽快なピンポン・和音メロディ
+                this.playTone(587.33, 'sine', 0.14, 0.00, 0.18); // D5
+                this.playTone(880.00, 'sine', 0.35, 0.11, 0.20); // A5
+                this.playTone(1174.66, 'triangle', 0.30, 0.18, 0.10); // D6
+            },
+            playWrong() {
+                this.init();
+                // ブザー風低音メロディ
+                this.playTone(196.00, 'sawtooth', 0.18, 0.00, 0.12); // G3
+                this.playTone(146.83, 'sawtooth', 0.35, 0.16, 0.14); // D3
+            },
+            playFinish() {
+                this.init();
+                // ファンファーレBGM
+                const notes = [
+                    { f: 523.25, t: 0.00, d: 0.15 }, // C5
+                    { f: 659.25, t: 0.14, d: 0.15 }, // E5
+                    { f: 783.99, t: 0.28, d: 0.15 }, // G5
+                    { f: 1046.50, t: 0.44, d: 0.55 } // C6
+                ];
+                notes.forEach(n => this.playTone(n.f, 'triangle', n.d, n.t, 0.18));
+            }
+        };
+
+        function toggleSound() {
+            sound.enabled = !sound.enabled;
+            const icon = document.getElementById('sound-icon');
+            if (sound.enabled) {
+                sound.init();
+                icon.className = 'fa-solid fa-volume-high text-indigo-800';
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-gray-400';
+            }
+        }
+
+        // ==========================================
+        // Master Quiz Data (22 Questions - Sheet No.57)
+        // ==========================================
+        const rawQuizData = [
+            {
+                category: "1. 企業勃興と1890年恐慌 (No.57)",
+                question: "松方デフレが収束した1886〜1889年にかけて、鉄道業や紡績業を中心に株式会社の設立ブームが起こった現象を何と呼び、その反動で1890年に発生した日本初の資本主義恐慌は何か？",
+                correctAnswer: "企業勃興（きぎょうぼっこう） ／ 1890年恐慌",
+                dummyAnswers: [
+                    "大戦景気（たいせんけいき） ／ 戦後恐慌（1920年）",
+                    "殖産興業（しょくさんこうぎょう） ／ 震災恐慌（1923年）",
+                    "特需景気（とくじゅけいき） ／ 昭和恐慌（1930年）"
+                ],
+                explanation: "松方財政による紙幣整理と銀本位制の確立を背景に、1886〜1889年に鉄道・紡績などの株式会社設立ブームである「企業勃興」が起こり、1890年には過剰投資の反動で日本初の資本主義恐慌（1890年恐慌）が発生しました！"
+            },
+            {
+                category: "2. 紡績業の発展と大阪紡績会社 (No.57)",
+                question: "1883年に渋沢栄一らが設立・開業し、日本の近代的機械紡績業の成功の先駆けとなった大阪紡績会社の特徴として、誤っているものはどれか？",
+                correctAnswer: "水車動力のみを使用し、昼間のみの1交代制で国産綿花だけを原料として操業した。",
+                dummyAnswers: [
+                    "1万錘（すい）規模の大型工場で、イギリス製の紡績機械（ミュール紡績機、のちにリング紡績機）を導入した。",
+                    "蒸気機関を動力として採用し、電灯設備を用いて昼夜2交代制の連続操業を実現した。",
+                    "原料の綿花は国内産からやがて中国産・インド産へと切り替えられ、周辺の手紡・ガラ紡は衰退した。"
+                ],
+                explanation: "大阪紡績会社（1883開業・渋沢栄一ら設立）は、従来の2000錘規模の官営模範工場とは異なり「1万錘規模・蒸気機関・昼夜2交代制・インド綿花輸入・リング紡績機」を導入して大成功を収め、紡績会社設立ブームを引き起こしました！"
+            },
+            {
+                category: "3. 綿糸の生産・輸出・輸入の逆転年号 (No.57)",
+                question: "日本の紡績業の急成長を示す2つの画期的な年号の組み合わせとして正しいものはどれか？（①綿糸生産量が輸入量を上回った年 ／ ②綿糸輸出量が輸入量を上回った年）",
+                correctAnswer: "① 1890年（綿糸生産量＞輸入量） ／ ② 1897年（綿糸輸出量＞輸入量）",
+                dummyAnswers: [
+                    "① 1872年（綿糸生産量＞輸入量） ／ ② 1885年（綿糸輸出量＞輸入量）",
+                    "① 1897年（綿糸生産量＞輸入量） ／ ② 1909年（綿糸輸出量＞輸入量）",
+                    "① 1883年（綿糸生産量＞輸入量） ／ ② 1919年（綿糸輸出量＞輸入量）"
+                ],
+                explanation: "プリントNo.57のグラフにある超頻出年号です！1890年に「綿糸生産量＞輸入量」となり、日清戦争後の中国・朝鮮市場への本格進出を経て1897年に「綿糸輸出量＞輸入量」を達成しました（なお綿布輸出量＞輸入量は1909年です）！"
+            },
+            {
+                category: "4. 製糸業の発展と器械製糸・座繰製糸 (No.57)",
+                question: "明治期の製糸業に関する記述として、正しいものはどれか？",
+                correctAnswer: "器械製糸によるマニュファクチュア経営が増加し、1894年には器械製糸の生産量が従来の座繰製糸の生産量を上回った。",
+                dummyAnswers: [
+                    "座繰製糸が最後まで圧倒的多数を占め、器械製糸の生産量が座繰製糸を上回ったのは第一次世界大戦後（1920年）であった。",
+                    "日本の生糸はもっぱらイギリスとドイツ向けに輸出され、アメリカへの輸出はほとんど行われなかった。",
+                    "1885〜1913年の日本の輸出品構成比において、生糸は一度も1位になったことがなかった。"
+                ],
+                explanation: "生糸は明治期を通じて最大の輸出品（アメリカ・フランス向けなど）であり、1894年に「器械製糸」の生産量が「座繰製糸」を上回りました！"
+            },
+            {
+                category: "5. 鉄道業の発展と営業キロ数の逆転 (No.57)",
+                question: "1881年に華族や政商の出資で設立された日本最初の私鉄会社であり、東北本線などを建設して民営鉄道ブームの火付け役となった会社は何か？（1889年には民営鉄道の営業キロ数が官営鉄道を上回った）",
+                correctAnswer: "日本鉄道会社（にほんてつどうがいしゃ）",
+                dummyAnswers: [
+                    "南満洲鉄道株式会社（みなみまんしゅうてつどう）",
+                    "郵便汽船三菱会社（ゆうびんきせんみつびしがいしゃ）",
+                    "日本郵船会社（にほんゆうせんがいしゃ）"
+                ],
+                explanation: "1881年設立の「日本鉄道会社」の成功により民営鉄道会社設立ブームが起こり、1889年には民営鉄道の営業キロ数が官営鉄道を超えました（同年、官営の東海道線も全通しました）。"
+            },
+            {
+                category: "6. 鉱山業の政商経営 (No.57)",
+                question: "官営鉱山の払い下げなどを通じて政商が経営した代表的な炭鉱・銅山の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "三井：高島炭鉱 ／ 三菱：三池炭鉱",
+                dummyAnswers: [
+                    "三井：三池炭鉱（福岡県）",
+                    "三菱：高島炭鉱（長崎県）",
+                    "古河市兵衛：足尾銅山（栃木県） ／ 住友：別子銅山（愛媛県）"
+                ],
+                explanation: "逆の組み合わせに注意！「三井＝三池炭鉱」「三菱＝高島炭鉱」「古河市兵衛＝足尾銅山」「住友＝別子銅山」が正しい組み合わせです！"
+            },
+            {
+                category: "7. 海運業と造船業の育成政策 (No.57)",
+                question: "1885年に郵便汽船三菱会社と共同運輸会社が合併して設立された海運会社が、1893年に日本初の遠洋航路として開設した航路と、1896年に政府が制定した海運・造船保護法の組み合わせとして正しいものはどれか？",
+                correctAnswer: "日本郵船会社のボンベイ航路開設 ／ 航海奨励法・造船奨励法の制定",
+                dummyAnswers: [
+                    "大阪商船のサンフランシスコ航路開設 ／ 工場法・鉄道国有法の制定",
+                    "東洋拓殖会社の釜山航路開設 ／ 治安警察法・新聞紙条例の制定",
+                    "九十九商会のロンドン航路開設 ／ 国立銀行条例・新貨条例の制定"
+                ],
+                explanation: "1885年設立の「日本郵船会社」は1893年に「ボンベイ航路（インド綿花輸送）」を開設し、さらに日清戦争後の1896年に「航海奨励法・造船奨励法」が制定されて三菱長崎造船所・川崎兵庫造船所などが発展しました！"
+            },
+            {
+                category: "8. 官営八幡製鉄所の設立と操業開始 (No.57)",
+                question: "日清戦争の賠償金の一部を財源として1897年に設立が決まり、1901年に操業を開始した官営八幡製鉄所（福岡県）の立地・技術条件の組み合わせとして正しいものはどれか？",
+                correctAnswer: "鉄鉱石：清国の大冶（だいや）鉄山 ／ 石炭：地元の筑豊炭田 ／ 技術：ドイツの技術導入",
+                dummyAnswers: [
+                    "鉄鉱石：釜石鉄山のみ ／ 石炭：北海道の夕張炭田 ／ 技術：フランスの技術導入",
+                    "鉄鉱石：アメリカのメサビ鉄山 ／ 石炭：常磐炭田 ／ 技術：イギリスの技術導入",
+                    "鉄鉱石：足尾銅山 ／ 石炭：三池炭鉱 ／ 技術：ロシアの技術導入"
+                ],
+                explanation: "「官営八幡製鉄所」（1897設立・1901操業開始）は、日本初の本格的銑鋼一貫製鉄所であり、清国の大冶鉄山の鉄鉱石・筑豊炭田の石炭・ドイツの技術導入によって建設されました！"
+            },
+            {
+                category: "9. 日清戦争賠償金の使途（プリントNo.57円グラフ） (No.57)",
+                question: "プリントNo.57の「日清戦争賠償金（約3億6450万円）の使途」円グラフにおいて、最も大きな割合を占めた項目（第1位と第2位の合計で約83.7%）はどれか？",
+                correctAnswer: "軍備拡張費（62.0%）と臨時軍事費特別会計（21.7%）の軍事関係費",
+                dummyAnswers: [
+                    "教育基金（62.0%）と災害準備金（21.7%）の民生安定費",
+                    "台湾経費（62.0%）と皇室費用（21.7%）の植民地・宮廷費",
+                    "農村救済費（62.0%）と社会福祉費（21.7%）"
+                ],
+                explanation: "日清戦争賠償金（約3億6450万円）は「軍備拡張費（62.0%）」と「臨時軍事費特別会計（21.7%）」で全体の8割以上が軍事費に充てられ、残りが金本位制の準備金や台湾経費・皇室費用・災害準備金・教育基金などに使われました！"
+            },
+            {
+                category: "10. 金本位制の確立と特殊銀行の設立 (No.57)",
+                question: "1897年に日清戦争の賠償金を準備金として貨幣法が制定され「金本位制」が確立した時期に、特定の政策金融を担うために設立・整備された「特殊銀行」の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "日本銀行（1897年設立・日清戦争賠償金で創設された民営普通銀行）",
+                dummyAnswers: [
+                    "横浜正金銀行（1887年に特殊銀行化・貿易金融を担当）",
+                    "日本勧業銀行（1897年設立・農業や軽工業への長期不動産融資を担当）",
+                    "台湾銀行（1899年設立・台湾統治の金融機関）／ 日本興業銀行（1902年設立・重工業や鉄道への長期融資を担当）"
+                ],
+                explanation: "日本銀行は松方正義によって1882年に創設された中央銀行です！金本位制確立期の特殊銀行は「横浜正金銀行（1887特殊銀行化）・日本勧業銀行（1897）・台湾銀行（1899）・日本興業銀行（1902）」を押さえましょう。"
+            },
+            {
+                category: "11. 日露戦争後の重工業・工作機械・鉄道の発展 (No.57)",
+                question: "日露戦争後（1900年代後半）における重工業や交通・インフラの発展に関する記述として、誤っているものはどれか？",
+                correctAnswer: "1906年の鉄道国有法により、主要幹線鉄道はすべて民営鉄道会社へ払い下げられた。",
+                dummyAnswers: [
+                    "官営八幡製鉄所が拡張されるとともに、1907年には民営の日本製鋼所が設立された。",
+                    "造船業が世界水準に達したほか、工作機械分野では1905年に池貝鉄工所がアメリカ式旋盤を完成させた。",
+                    "電力業では水力発電が発達して大都市に電灯が普及し、1906年には鉄道国有法が制定されて主要幹線が国有化された。"
+                ],
+                explanation: "1906年の「鉄道国有法」（第1次西園寺内閣）は、軍事輸送や全国統一の鉄道網整備のために「主要幹線の私鉄（日本鉄道など17社）を政府が買収して国有化」した法律です！"
+            },
+            {
+                category: "12. 繊維産業の発展と1909年の2大画期 (No.57)",
+                question: "日露戦争後の繊維産業において、1909（明治42）年に達成された2つの重要な画期の組み合わせとして正しいものはどれか？",
+                correctAnswer: "① 綿布輸出量が輸入量を超える（豊田佐吉らの小型力織機普及） ／ ② 生糸輸出量が中国を抜いて世界第1位となる",
+                dummyAnswers: [
+                    "① 綿糸生産量が輸入量を超える ／ ② 器械製糸生産量が座繰製糸を超える",
+                    "① 工業生産額が農業生産額を超える ／ ② 電力が蒸気力を超える",
+                    "① 綿布輸入量が輸出量を超える ／ ② 綿花生産量が世界第1位となる"
+                ],
+                explanation: "1909年（明治42年）は繊維産業の記念すべき年！七大紡績会社の織布兼営や豊田佐吉らの小型力織機の普及により「綿布輸出量＞輸入量」となり、同時に日本の「生糸輸出量が中国を抜いて世界第1位」になりました！"
+            },
+            {
+                category: "13. 日本の貿易構造の変化（プリントNo.57貿易グラフ） (No.57)",
+                question: "1885年・1899年・1913年の日本の輸出品・輸入品構成比の変化（プリントNo.57円グラフ）に関する記述として、正しいものはどれか？",
+                correctAnswer: "輸出品では生糸に加えて綿糸・綿織物（綿布）が大きく伸び、輸入品ではかつて上位だった綿織物・綿糸が激減して原料の綿花や機械類・鉄類が中心となった。",
+                dummyAnswers: [
+                    "1913年になっても、日本の最大の輸出品は石炭と米であり、生糸・綿織物の輸出は5%未満にとどまった。",
+                    "産業革命の進展により、輸入品における綿花の割合は1885年から1913年にかけてゼロになった。",
+                    "1885年から1913年まで、毎年常に大幅な貿易黒字（輸出超過）が続いていた。"
+                ],
+                explanation: "日本の産業革命は「綿糸・綿布を輸入する国」から「綿花・機械・鉄鉱石を輸入し、生糸・綿糸・綿布（完成品）を輸出する加工貿易国」へと劇的に構造変化を遂げたことがグラフから読み取れます！"
+            },
+            {
+                category: "14. 四大財閥の成立と持株会社 (No.57)",
+                question: "日露戦争後から第一次世界大戦期にかけて成立した「四大財閥」と、それぞれの財閥を統轄する持株会社（財閥本社）の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "古河財閥：古河合名会社（1905年設立）",
+                dummyAnswers: [
+                    "三井財閥：三井合名会社（1909年設立）",
+                    "安田財閥：安田保善社（1912年設立）",
+                    "三菱財閥：三菱合資会社（1918年改組） ／ 住友財閥：住友合資会社（1921年設立）"
+                ],
+                explanation: "四大財閥（三井・三菱・住友・安田）と持株会社の設立年「三井合名（1909）・安田保善社（1912）・三菱合資（1918）・住友合資（1921）」はセットで覚えておきましょう！"
+            },
+            {
+                category: "15. 企業の独占形態：カルテル・トラスト・コンツェルン (No.57)",
+                question: "プリントNo.57の図解にある独占資本の3つの形態（カルテル・トラスト・コンツェルン）の説明として、当時の四大財閥がとった形態とその説明の組み合わせとして正しいものはどれか？",
+                correctAnswer: "コンツェルン：持株会社や銀行が中心となり、さまざまな産業分野の企業を株式保有や金融支配などによって多角的に支配する独占の最高形態",
+                dummyAnswers: [
+                    "カルテル：競争関係にあった複数企業が合併して実質的に一つの企業体になること",
+                    "トラスト：同種商品を供給する企業が独立性を保ったまま価格・販路・生産量について協定を結ぶこと",
+                    "ギルド：中世ヨーロッパの都市で同業者や商人が結成した排他的な職業組合"
+                ],
+                explanation: "四大財閥は持株会社（財閥本社）が銀行・商社・鉱山・造船・繊維など異業種の企業群を株式保有で縦断的に支配する「コンツェルン（企業集団）」形態をとりました！（同業種の協定＝カルテル、同業種の合併＝トラスト）"
+            },
+            {
+                category: "16. 農業の停滞と「米と繭」の単純構造 (No.57)",
+                question: "産業革命期の日本農業の特徴（プリントNo.57統計表）に関する記述として、誤っているものはどれか？",
+                correctAnswer: "国内の綿花（棉）・菜種・麻などの商品作物の生産が急増し、輸出用綿花の自給率が100%に達した。",
+                dummyAnswers: [
+                    "米作を柱に、桑作・養蚕（繭）を副業とする零細経営が中心となり、「米と繭」の単純な農業生産構造へと変化した。",
+                    "外国産の安価な綿花や石油（ランプ用）などの輸入に押され、国内の綿花（棉）や菜種などの栽培が大きく後退した。",
+                    "農産物価格指数では、1882〜84年平均を100とした場合、1902〜04年平均で米が209、繭が143と上昇した。"
+                ],
+                explanation: "プリントNo.57の統計表を見ると、綿（棉）の生産は147万貫（構成比1.9%）から30万貫（0.2%）へと激減しています！輸入綿花に押されて綿作が衰退し、日本農業は「米と繭」の単純構造へ偏っていきました。"
+            },
+            {
+                category: "17. 寄生地主制の確立と農村の労働力 (No.57)",
+                question: "松方デフレ以降、明治後期にかけて確立した「寄生地主制」の特徴に関する記述として、誤っているものはどれか？",
+                correctAnswer: "小作料はすべて低率の金納に改められたため、地主は没落し、小作農が土地を買い戻して自作農へ転換した。",
+                dummyAnswers: [
+                    "農民の土地喪失により小作地率が拡大し、自ら耕作せず小作料収入に依存する寄生地主が増加した。",
+                    "地主は小作農から収穫の約半分にも及ぶ高率の現物小作料（米）を徴収し、その資金を公債や株式（鉄道・紡績など）へ投資した。",
+                    "小作農など零細農家の子女は家計を助けるため、低賃金の女工として製糸工場や紡績工場へ出稼ぎに出た。"
+                ],
+                explanation: "地租改正後も小作料は「高率の現物納（米納）」のまま維持されたため、米価上昇の利益は地主に入り、寄生地主は小作料収入を株式や公債に投資して資本主義の発展を支えました！"
+            },
+            {
+                category: "18. 植民地・勢力圏の経済的役割 (No.57)",
+                question: "日本の資本主義確立期における植民地・勢力圏（朝鮮・台湾・満洲）の経済的役割の組み合わせとして正しいものはどれか？",
+                correctAnswer: "朝鮮：綿布移出・米移入 ／ 台湾：米・砂糖移入 ／ 満洲：綿布輸出・大豆粕（肥料）輸入",
+                dummyAnswers: [
+                    "朝鮮：鉄鉱石輸入・自動車輸出 ／ 台湾：綿花移入・石炭移出 ／ 満洲：砂糖輸入・生糸輸出",
+                    "朝鮮：砂糖移入・生糸移出 ／ 台湾：大豆粕移入・綿花移出 ／ 満洲：米輸入・機械輸出",
+                    "朝鮮：大豆粕移入・鉄鉱石移出 ／ 台湾：綿布移入・生糸移出 ／ 満洲：砂糖輸入・茶輸出"
+                ],
+                explanation: "植民地・勢力圏は日本の工業製品の販売市場および食料・原料の供給地となりました！特に「朝鮮＝綿布移出・米移入」「台湾＝米・砂糖移入」「満洲＝綿布輸出・大豆粕（肥料）輸入」は頻出です！"
+            },
+            {
+                category: "19. 軽工業・重工業の代表企業と創業者・技術者 (No.57)",
+                question: "明治期の産業発展を支えた人物と業績の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "豊田佐吉：官営八幡製鉄所の初代長官としてドイツから高炉技術を導入した。",
+                dummyAnswers: [
+                    "渋沢栄一：大阪紡績会社（1883開業）や第一国立銀行などの設立を主導した。",
+                    "古河市兵衛：足尾銅山の経営を近代化し、日本有数の銅山へと発展させた。",
+                    "豊田佐吉：木製人力織機や小型力織機を発明・普及させ、日本の綿織物業の発展に貢献した。"
+                ],
+                explanation: "「豊田佐吉」は小型力織機などの発明・普及で綿織物業（1909年綿布輸出＞輸入）を支えた人物です！（のちのトヨタ自動車の創業者・豊田喜一郎の父）"
+            },
+            {
+                category: "20. 日本資本主義の特質（総まとめ） (No.57)",
+                question: "日本の産業革命と資本主義成立の全体的な特徴に関する説明として、最も適切なものはどれか？",
+                correctAnswer: "まず紡績業・製糸業などの軽工業を中心に産業革命が進展し、日清・日露戦争を経て重工業化と財閥（コンツェルン）の形成が進む一方、農村では寄生地主制が確立した。",
+                dummyAnswers: [
+                    "まず自動車・航空機・石油化学などの重化学工業から産業革命が始まり、軽工業は第二次世界大戦後まで全く発達しなかった。",
+                    "政府の保護政策や官営事業の払い下げは一切行われず、完全に自由放任主義のもとで民間企業のみが発展した。",
+                    "産業革命によって農村の寄生地主制は完全に消滅し、すべての小作農が裕福な自作農となった。"
+                ],
+                explanation: "軽工業（1880〜90年代）→重工業（1900年代〜）という2段階の産業革命と、国家の保護育成・四大財閥の形成・寄生地主制との結びつきが日本資本主義の大きな特徴です！"
+            },
+            {
+                category: "21. 統計・逆転現象の総合チェック (No.57)",
+                question: "次の4つの経済上の逆転現象のうち、最も早く（1889年に）達成されたものはどれか？",
+                correctAnswer: "民営鉄道の営業キロ数が官営鉄道の営業キロ数を超えた。",
+                dummyAnswers: [
+                    "綿糸の輸出量が輸入量を超えた。",
+                    "綿布の輸出量が輸入量を超えた。",
+                    "器械製糸の生産量が座繰製糸の生産量を超えた。"
+                ],
+                explanation: "年号順を確認しよう！①1889年：民営鉄道営業キロ数＞官営鉄道 → ②1890年：綿糸生産量＞輸入量 → ③1894年：器械製糸生産量＞座繰製糸 → ④1897年：綿糸輸出量＞輸入量 → ⑤1909年：綿布輸出量＞輸入量＆生糸輸出量世界1位！"
+            },
+            {
+                category: "22. プリントNo.57 総合年代順まとめ (No.57)",
+                question: "プリントNo.57「資本主義の成立」の主要な出来事を古い順（年代順）に正しく並べ替えたものはどれか？\nア：渋沢栄一らの大阪紡績会社が開業（日本の近代紡績業の確立）\nイ：綿糸生産量が輸入量を超え、日本初の資本主義恐慌（1890年恐慌）が発生\nウ：日清戦争の賠償金を基礎に貨幣法を制定し金本位制を確立・官営八幡製鉄所の設立決定\nエ：綿布輸出量が輸入量を超え、日本の生糸輸出量が中国を抜いて世界第1位となる",
+                correctAnswer: "ア（1883） → イ（1890） → ウ（1897） → エ（1909）",
+                dummyAnswers: [
+                    "イ（1890） → ア（1883） → ウ（1897） → エ（1909）",
+                    "ア（1883） → ウ（1897） → イ（1890） → エ（1909）",
+                    "ウ（1897） → ア（1883） → エ（1909） → イ（1890）"
+                ],
+                explanation: "全22問お疲れさまでした！1883年大阪紡績会社開業 → 1886〜89年企業勃興 → 1890年綿糸生産＞輸入＆1890年恐慌 → 1894年器械製糸＞座繰製糸 → 1897年綿糸輸出＞輸入・金本位制確立・八幡製鉄所設立 → 1906年鉄道国有法 → 1909年綿布輸出＞輸入＆生糸輸出量世界1位の流れを完全にマスターしました！"
+            }
+        ];
+
+        // State variables
+        let quizData = [];
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let correctNum = 0;
+        let combo = 0;
+        let isAnswered = false;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const mnemonicsModal = document.getElementById('mnemonics-modal');
+
+        // Fisher-Yates Shuffle Utility
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Initialize and randomize quiz questions & options
+        function prepareQuizData() {
+            const shuffledQuestions = shuffleArray(rawQuizData);
+            
+            quizData = shuffledQuestions.map(q => {
+                const allOptions = [q.correctAnswer, ...q.dummyAnswers];
+                const shuffledOptions = shuffleArray(allOptions);
+                const correctIndex = shuffledOptions.indexOf(q.correctAnswer);
+
+                return {
+                    category: q.category,
+                    question: q.question,
+                    options: shuffledOptions,
+                    answer: correctIndex,
+                    explanation: q.explanation
+                };
+            });
+        }
+
+        function startQuiz() {
+            sound.init();
+            prepareQuizData();
+
+            currentQuestionIdx = 0;
+            score = 0;
+            correctNum = 0;
+            combo = 0;
+            isAnswered = false;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = quizData[currentQuestionIdx];
+
+            // Progress bar
+            const progressPct = ((currentQuestionIdx + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('question-number').textContent = `Q.${currentQuestionIdx + 1} / ${quizData.length}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Reset explanation & next button
+            document.getElementById('explanation-card').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            // Generate shuffled option buttons
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 md:p-4 rounded-2xl border-2 border-gray-200 bg-white hover:bg-indigo-50 hover:border-indigo-300 transition-all flex items-center justify-between group shadow-sm';
+                btn.onclick = () => checkAnswer(idx);
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-800 group-hover:bg-indigo-800 group-hover:text-white font-bold text-xs flex items-center justify-center shrink-0 transition-colors">
+                            ${idx + 1}
+                        </span>
+                        <span class="text-xs md:text-sm font-bold text-gray-800 leading-snug">${optText}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-indigo-800 transition-colors ml-2 shrink-0"></i>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = quizData[currentQuestionIdx];
+            const isCorrect = (selectedIndex === q.answer);
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-indigo-50', 'hover:border-indigo-300');
+
+                if (idx === q.answer) {
+                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-green-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('bg-red-100', 'border-red-400', 'text-red-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-red-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                }
+            });
+
+            const explanationCard = document.getElementById('explanation-card');
+            const resultIcon = document.getElementById('result-icon');
+            const resultText = document.getElementById('result-text');
+            const explanationText = document.getElementById('explanation-text');
+
+            if (isCorrect) {
+                sound.playCorrect();
+                score += 100 / quizData.length;
+                correctNum++;
+                combo++;
+
+                resultIcon.className = 'fa-solid fa-circle-check text-green-400 text-xl';
+                resultText.textContent = '正解！素晴らしい！';
+                resultText.className = 'font-extrabold text-sm md:text-base text-green-300';
+            } else {
+                sound.playWrong();
+                combo = 0;
+
+                resultIcon.className = 'fa-solid fa-circle-xmark text-red-400 text-xl';
+                resultText.textContent = `不正解... 正解は「${q.options[q.answer]}」`;
+                resultText.className = 'font-extrabold text-sm md:text-base text-red-300';
+            }
+
+            explanationText.textContent = q.explanation;
+            explanationCard.classList.remove('hidden');
+
+            updateScoreDisplay();
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('current-score').textContent = Math.round(score);
+            const comboBadge = document.getElementById('combo-badge');
+            if (combo > 1) {
+                document.getElementById('combo-count').textContent = combo;
+                comboBadge.classList.remove('hidden');
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            sound.playFinish();
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const finalScoreVal = Math.round(score);
+            document.getElementById('final-score').textContent = finalScoreVal;
+            document.getElementById('correct-count-text').textContent = `${quizData.length}問中 ${correctNum}問 正解`;
+
+            const rankEl = document.getElementById('result-rank');
+            const commentEl = document.getElementById('result-comment');
+            const badgeEl = document.getElementById('result-badge');
+
+            if (finalScoreVal === 100) {
+                rankEl.textContent = '🏆 SSSランク：資本主義の成立 完全マスター！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-crown"></i>';
+                commentEl.innerHTML = 'パーフェクト達成！大阪紡績会社や綿糸・綿布・器械製糸の逆転年号から、金本位制・八幡製鉄所・四大財閥（コンツェルン）・寄生地主制まで完全にマスターしました！';
+            } else if (finalScoreVal >= 80) {
+                rankEl.textContent = '🥇 Sランク：合格点達成！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-indigo-100 text-indigo-700 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-award"></i>';
+                commentEl.innerHTML = '素晴らしい成績です！軽工業と重工業の発展の流れや、特殊銀行・財閥の持株会社もしっかり整理できています！';
+            } else if (finalScoreVal >= 60) {
+                rankEl.textContent = '🥈 Aランク：あと一歩！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-sky-100 text-sky-600 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                commentEl.innerHTML = '基本はバッチリです！下の「プリント57要点まとめ」ボタンから、1890・1894・1897・1909年の逆転年号やカルテル・トラスト・コンツェルンの違いを再確認しましょう！';
+            } else {
+                rankEl.textContent = '🥉 Bランク：復習しよう！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-slate-100 text-slate-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-book-open"></i>';
+                commentEl.innerHTML = 'まずは下の「プリント57要点まとめ」を開いて、産業革命の進展・金本位制・四大財閥・寄生地主制の重要ポイントを順番にチェックしよう！';
+            }
+        }
+
+        function toggleMnemonicsModal() {
+            mnemonicsModal.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
